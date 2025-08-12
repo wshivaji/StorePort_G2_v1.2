@@ -66,11 +66,28 @@ class store_port_g2:
     def click_on_edit_push_out_email_alerts_and_verify_Pushout_Email_Alerts_panel_displayed(self, page):
         try:
             page.get_by_role("button", name="User Management").click()
-            page.locator("button[class='MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-maoza2']").click()
+            page.get_by_test_id("ForwardToInboxIcon").first.click()
+            # page.locator("button[class='MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-maoza2']").click()
             # page.get_by_label("Edit Pushout Email Alerts").get_by_role("button").click()
             heading = page.get_by_role("heading", name="Pushout Email Alerts")
-            page.get_by_role("button", name="Cancel").click()
+
             print(f"heading text: {heading.inner_text()}")
+
             return heading
         except Exception as ex:
             print(type(ex).__name__)
+
+    def click_on_suspend_button_and_verify_popup_with_heading_displayed_as_Are_you_sure_you_want_to_suspend_this_user(self, page):
+        try:
+            page.get_by_role("button", name="User Management").click()
+            page.get_by_test_id("PersonIcon").first.click()
+            # page.get_by_label("Suspend").get_by_role("button").click() data-testid="PersonIcon"
+            page.get_by_role("heading", name="Are you sure you want to").click()
+            heading = page.get_by_role("heading", name="Are you sure you want to")
+
+            return heading
+        except Exception as ex:
+            print(type(ex).__name__)
+
+    def click_on_delete_button_and_verify_popup_with_heading_Are_you_sure_you_want_to_delete_this_user(self):
+        pass

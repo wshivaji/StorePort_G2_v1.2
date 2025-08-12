@@ -37,6 +37,20 @@ def test_edit_existing_user_and_verify_user_edited_successfully(page):
 @pytest.mark.order(5)
 def test_click_on_edit_push_out_email_alerts_and_verify_Pushout_Email_Alerts_panel_displayed(page):
     heading = store_port_g2().click_on_edit_push_out_email_alerts_and_verify_Pushout_Email_Alerts_panel_displayed(page)
-    print(f"heading text: {heading.inner_text()}")
+    # print(f"heading text: {heading.inner_text()}")
     assert "Pushout Email Alerts" in heading.inner_text()
+    page.get_by_role("button", name="Cancel").click()
 
+
+@pytest.mark.order(6)
+def test_click_on_suspend_button_and_verify_popup_with_heading_displayed_as_Are_you_sure_you_want_to_suspend_this_user(page):
+    # Are you sure you want to suspend this user?
+    heading = store_port_g2().click_on_suspend_button_and_verify_popup_with_heading_displayed_as_Are_you_sure_you_want_to_suspend_this_user(page)
+    print(f'heading text: {heading.inner_text()}')
+    assert "Are you sure you want to suspend this user?" == heading.inner_text()
+    page.get_by_role("button", name="CANCEL").click()
+
+@pytest.mark.order(7)
+def test_click_on_delete_button_and_verify_popup_with_heading_Are_you_sure_you_want_to_delete_this_user(page):
+    # Are you sure you want to delete this user?
+    pass
