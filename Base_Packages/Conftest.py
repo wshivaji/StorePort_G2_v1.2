@@ -21,6 +21,18 @@ ROLE = ['Admin - Full', 'Admin - Full (Engineering)', 'Customer Experience', 'Fu
 STORE_PERMISSIONS = ['Gatekeeper', '4 Way Market']
 DELAY = 2000
 
+# ------ Create New User Data --------
+First_Name_User1 = "abc"
+Last_Name_User1 = "abc"
+Email_User1 = "abc@gmail.com"
+Company_User1 = "abc"
+Job_Title_User1 = "abc"
+Department_User1 = "abc"
+Work_address_User1 = "abc"
+Country_User1 = "abc"
+Role_User1 = "abc"
+
+
 
 @pytest.fixture(scope="session", autouse=True)
 def browser():

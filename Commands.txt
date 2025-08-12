@@ -3,4 +3,5 @@ playwright install
 pip install pytest-html
 playwright codegen https://g2-cr-client-web-489921633482.us-central1.run.app/login
 
-pytest
+pytest -v -s All_Test_Cases\test_Cases.py
+
